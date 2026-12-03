@@ -1,7 +1,8 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+  const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
+  const isCompact = () => window.matchMedia('(max-width: 1100px)').matches;
 
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
@@ -47,6 +48,10 @@
 
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeNav();
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isCompact()) closeNav();
   });
 
   let lastScroll = 0;
@@ -154,7 +159,7 @@
     typed.textContent = words[0] || 'Associate Tech Lead';
   }
 
-  if (finePointer && !reduceMotion && cursor && !isMobile()) {
+  if (finePointer && !reduceMotion && cursor && !isCompact()) {
     document.body.classList.add('has-custom-cursor');
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
@@ -189,7 +194,7 @@
   }
 
   document.querySelectorAll('.magnetic').forEach((el) => {
-    if (reduceMotion || !finePointer || isMobile()) return;
+    if (reduceMotion || !finePointer || isCompact()) return;
     el.addEventListener('pointermove', (event) => {
       const rect = el.getBoundingClientRect();
       const offsetX = event.clientX - rect.left - rect.width / 2;
@@ -202,7 +207,7 @@
   });
 
   document.querySelectorAll('[data-tilt], .spotlight-card').forEach((card) => {
-    if (reduceMotion || !finePointer || isMobile()) return;
+    if (reduceMotion || !finePointer || isCompact()) return;
 
     card.addEventListener('pointermove', (event) => {
       const rect = card.getBoundingClientRect();
@@ -225,7 +230,7 @@
     });
   });
 
-  if (!reduceMotion && finePointer && !isMobile()) {
+  if (!reduceMotion && finePointer && !isCompact()) {
     const parallaxNodes = [...document.querySelectorAll('[data-parallax]')];
     window.addEventListener('pointermove', (event) => {
       const mx = (event.clientX / window.innerWidth - 0.5) * 2;
@@ -255,7 +260,7 @@
   }
 
   const canvas = document.getElementById('particle-field');
-  if (canvas && !reduceMotion && !isMobile()) {
+  if (canvas && !reduceMotion && !isCompact()) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
