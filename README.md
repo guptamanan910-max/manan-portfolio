@@ -1,26 +1,24 @@
 # Manan Kumar Gupta — Portfolio
 
-A responsive, modern, single-page developer portfolio built with HTML, CSS and vanilla JavaScript. No build tools or dependencies are required.
+A cinematic, single-page developer portfolio built with HTML, CSS and vanilla JavaScript.
 
 ## Live site
-After GitHub Pages is enabled, the site will be available at:
+https://guptamanan910-max.github.io/manan-portfolio/
 
-`https://guptamanan910-max.github.io/manan-portfolio/`
+## Highlights
+- Product/domain collage for healthcare, AI, fintech, automotive, enterprise, and restaurant platforms
+- Premium motion: loader, particles, custom cursor, tilt, magnetic CTAs, scroll reveals
+- Experience, selected work, stack, and process framed for high-impact / founding-team pitches
 
 ## Run locally
 Open `index.html` in your browser.
 
-## Publish with GitHub Pages
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then click **Save**.
-4. Wait a minute for GitHub Pages to publish.
+## Assets
+Collage imagery lives in `assets/collage/`:
+- Royalty-free Unsplash photography representing product domains
+- Custom product-mood visuals for healthcare and fintech
 
-## Includes
-- Animated hero with typing roles
-- Experience timeline, selected projects, skills, and process
-- Scroll reveals, counters, magnetic buttons, and subtle tilt effects
-- Mobile-friendly navigation
+These are domain representations, not official company product screenshots or trademarks.
 
 ## Contact
 - Phone: +91 7652079473

@@ -3,24 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b14">
-  <meta name="description" content="Manan Kumar Gupta — Full Stack Developer and Associate Tech Lead building scalable web and healthcare applications with AI-powered workflows.">
+  <meta name="theme-color" content="#04070f">
+  <meta name="description" content="Manan Kumar Gupta — Full Stack Developer & Associate Tech Lead. Shipping multi-tenant healthcare platforms, AI workflows, and production systems that scale.">
   <title>Manan Kumar Gupta | Full Stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-loading">
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-brand"><span class="brand-mark">M</span><span>manan.dev</span></div>
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-meta">
+        <span class="loader-count">0%</span>
+        <span>INITIALIZING EXPERIENCE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="ambient ambient-three"></div>
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob a1"></span>
+    <span class="aurora-blob a2"></span>
+    <span class="aurora-blob a3"></span>
+  </div>
   <div class="grid-floor" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Manan home">
+    <a class="brand" href="#home" aria-label="Manan home" data-cursor="brand">
       <span class="brand-mark">M</span>
       <span>manan<span class="muted">.dev</span></span>
     </a>
@@ -29,149 +45,306 @@
     </button>
     <nav class="nav">
       <a href="#about">About</a>
+      <a href="#collage">Worlds</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+      <a href="#projects">Work</a>
+      <a href="#skills">Stack</a>
       <a href="#process">Process</a>
-      <a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+      <a class="nav-contact" href="#contact" data-cursor="cta">Let's talk <span>↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="hero section-wrap" id="home">
-      <div class="hero-copy reveal">
-        <div class="eyebrow">
+      <div class="hero-copy">
+        <div class="eyebrow reveal" data-reveal="fade">
           <span class="status-dot"></span>
-          AVAILABLE FOR THE RIGHT OPPORTUNITY
+          OPEN TO HIGH-IMPACT ROLES &amp; FOUNDING TEAMS
         </div>
-        <p class="intro">Hello, I'm</p>
-        <h1>Manan Kumar<br><span class="gradient-text">Gupta.</span></h1>
-        <h2>
+        <p class="intro reveal" data-reveal="up">Hello, I'm</p>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner">Manan Kumar</span></span>
+          <span class="line-mask"><span class="line-inner gradient-text">Gupta.</span></span>
+        </h1>
+        <h2 class="reveal" data-reveal="up">
           <span class="role-static">Full Stack Developer</span>
           <span class="slash">/</span>
-          <span class="typed-wrap"><span class="typed" data-words='["Associate Tech Lead","API Architect","Healthcare Builder","AI Integrator"]'></span><span class="caret"></span></span>
+          <span class="typed-wrap"><span class="typed" data-words='["Associate Tech Lead","Systems Architect","Healthcare Builder","AI Product Engineer"]'></span><span class="caret"></span></span>
         </h2>
-        <p class="hero-description">
-          I design and ship reliable digital products — thoughtful interfaces, resilient backends,
-          multi-tenant systems, and AI-assisted workflows that hold up in production.
+        <p class="hero-description reveal" data-reveal="up">
+          I build the kind of software that startups and enterprises bet on —
+          multi-tenant platforms, AI-native workflows, and production systems
+          engineered for scale, clarity, and real-world reliability.
         </p>
-        <div class="hero-actions">
-          <a class="button button-primary magnetic" href="#projects">Explore my work <span>↘</span></a>
-          <a class="button button-ghost magnetic" href="mailto:mananguptasrmgpc@gmail.com">Get in touch <span>↗</span></a>
+        <div class="hero-actions reveal" data-reveal="up">
+          <a class="button button-primary magnetic" href="#projects" data-cursor="cta">
+            <span class="btn-fill"></span>
+            <span class="btn-label">See selected work <span>↘</span></span>
+          </a>
+          <a class="button button-ghost magnetic" href="mailto:mananguptasrmgpc@gmail.com" data-cursor="cta">
+            Start a conversation <span>↗</span>
+          </a>
         </div>
-        <div class="hero-meta">
+        <div class="hero-meta reveal" data-reveal="fade">
           <span>NOIDA, INDIA</span>
           <span class="meta-line"></span>
-          <span>4+ YEARS EXPERIENCE</span>
+          <span>4+ YEARS SHIPPING</span>
           <span class="meta-line"></span>
-          <span>HEALTHCARE · FINTECH · ENTERPRISE</span>
+          <span>HEALTHCARE · FINTECH · AI</span>
         </div>
       </div>
 
-      <div class="hero-visual reveal">
+      <div class="hero-visual reveal" data-reveal="scale">
         <div class="orbit orbit-a"></div>
         <div class="orbit orbit-b"></div>
         <div class="orbit orbit-c"></div>
-        <div class="profile-card">
+        <div class="hero-ring-glow"></div>
+        <div class="profile-card" data-parallax="0.08">
+          <div class="card-shine"></div>
           <div class="card-top">
-            <span>DEV_PROFILE.exe</span>
+            <span>SYSTEMS_CORE.exe</span>
             <span class="window-dots"><i></i><i></i><i></i></span>
           </div>
           <div class="code-lines">
-            <p><span class="code-purple">const</span> developer = {</p>
+            <p><span class="code-purple">const</span> builder = {</p>
             <p class="indent"><span class="code-blue">name</span>: <span class="code-green">'Manan Gupta'</span>,</p>
-            <p class="indent"><span class="code-blue">role</span>: <span class="code-green">'Full Stack Lead'</span>,</p>
-            <p class="indent"><span class="code-blue">focus</span>: [</p>
-            <p class="indent2"><span class="code-green">'Scalable systems'</span>,</p>
-            <p class="indent2"><span class="code-green">'Healthcare tech'</span>,</p>
-            <p class="indent2"><span class="code-green">'AI integrations'</span></p>
+            <p class="indent"><span class="code-blue">mode</span>: <span class="code-green">'full-stack lead'</span>,</p>
+            <p class="indent"><span class="code-blue">ships</span>: [</p>
+            <p class="indent2"><span class="code-green">'multi-tenant platforms'</span>,</p>
+            <p class="indent2"><span class="code-green">'AI-assisted workflows'</span>,</p>
+            <p class="indent2"><span class="code-green">'production systems'</span></p>
             <p class="indent">],</p>
-            <p class="indent"><span class="code-blue">shipping</span>: <span class="code-orange">true</span></p>
+            <p class="indent"><span class="code-blue">ambition</span>: <span class="code-orange">'unicorn-ready'</span></p>
             <p>};</p>
           </div>
           <div class="card-footer">
-            <span><i></i> Building things that matter</span>
+            <span><i></i> Live · Shipping · Scaling</span>
             <span>v.2026</span>
           </div>
         </div>
-        <div class="float-chip chip-react magnetic"><b>⚛</b> React</div>
-        <div class="float-chip chip-python magnetic"><b>Py</b> Python</div>
-        <div class="float-chip chip-ai magnetic"><b>✦</b> AI + APIs</div>
-        <div class="float-chip chip-azure magnetic"><b>☁</b> Azure</div>
+        <div class="float-chip chip-react magnetic" data-parallax="0.15"><b>⚛</b> React</div>
+        <div class="float-chip chip-python magnetic" data-parallax="0.2"><b>Py</b> Python</div>
+        <div class="float-chip chip-ai magnetic" data-parallax="0.12"><b>✦</b> AI + APIs</div>
+        <div class="float-chip chip-azure magnetic" data-parallax="0.18"><b>☁</b> Azure</div>
       </div>
 
-      <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span></span></a>
+      <a class="scroll-cue" href="#proof">SCROLL <span></span></a>
+    </section>
+
+    <section class="proof-section" id="proof">
+      <div class="section-wrap proof-inner">
+        <div class="proof-item reveal" data-reveal="up">
+          <strong><span class="counter" data-target="4">0</span>+</strong>
+          <span>Years shipping products</span>
+        </div>
+        <div class="proof-item reveal" data-reveal="up">
+          <strong><span class="counter" data-target="6">0</span>+</strong>
+          <span>Platforms delivered</span>
+        </div>
+        <div class="proof-item reveal" data-reveal="up">
+          <strong>AI</strong>
+          <span>Gemini · Azure OpenAI</span>
+        </div>
+        <div class="proof-item reveal" data-reveal="up">
+          <strong>FHIR</strong>
+          <span>Healthcare interoperability</span>
+        </div>
+      </div>
     </section>
 
     <section class="marquee-section" aria-hidden="true">
       <div class="marquee">
         <div class="marquee-track">
-          <span>FastAPI</span><span>·</span><span>React</span><span>·</span><span>Django</span><span>·</span>
-          <span>Azure OpenAI</span><span>·</span><span>PostgreSQL</span><span>·</span><span>FHIR R5</span><span>·</span>
-          <span>Multi-tenant</span><span>·</span><span>System Design</span><span>·</span>
-          <span>FastAPI</span><span>·</span><span>React</span><span>·</span><span>Django</span><span>·</span>
-          <span>Azure OpenAI</span><span>·</span><span>PostgreSQL</span><span>·</span><span>FHIR R5</span><span>·</span>
-          <span>Multi-tenant</span><span>·</span><span>System Design</span><span>·</span>
+          <span>Multi-tenant architecture</span><span>✦</span>
+          <span>AI-native workflows</span><span>✦</span>
+          <span>Healthcare systems</span><span>✦</span>
+          <span>Fintech KYC</span><span>✦</span>
+          <span>Production velocity</span><span>✦</span>
+          <span>API-first design</span><span>✦</span>
+          <span>Multi-tenant architecture</span><span>✦</span>
+          <span>AI-native workflows</span><span>✦</span>
+          <span>Healthcare systems</span><span>✦</span>
+          <span>Fintech KYC</span><span>✦</span>
+          <span>Production velocity</span><span>✦</span>
+          <span>API-first design</span><span>✦</span>
         </div>
       </div>
     </section>
 
+    <section class="section-wrap section collage-section" id="collage">
+      <div class="section-heading reveal" data-reveal="up">
+        <span class="section-index">00 / WORLDS</span>
+        <h2>Products, domains &amp;<br><span class="gradient-text">company contexts.</span></h2>
+      </div>
+      <p class="section-lead reveal" data-reveal="up">
+        A visual collage of the industries and product surfaces I've shipped across —
+        healthcare EMR, AI systems, fintech KYC, automotive platforms, enterprise ops, and more.
+      </p>
+
+      <div class="collage-grid">
+        <article class="collage-tile tile-xl reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/sangam-healthcare.jpg" alt="Healthcare clinician using digital medical systems" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Sangam · NileFlo AI</span>
+            <h3>Healthcare EMR / HIS</h3>
+            <p>Clinical workflows · multi-tenant hospital ops</p>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-md reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/sangam-abstract.jpg" alt="Abstract healthcare platform visual" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Product mood</span>
+            <h3>Care systems</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-md reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/ai-systems.jpg" alt="AI and neural network inspired technology" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Gemini · Azure OpenAI</span>
+            <h3>AI integrations</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-lg reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/xora-dashboard.jpg" alt="Analytics dashboard for business operations" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Xora</span>
+            <h3>Business operations</h3>
+            <p>Projects · pipeline · dealroom workflows</p>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-sm reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/enterprise-team.jpg" alt="Enterprise product team collaborating" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Dominion · Mobcoder</span>
+            <h3>Enterprise</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-sm reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/carbuddy-auto.jpg" alt="Automotive product and vehicle platform context" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Carbuddy</span>
+            <h3>Automotive</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-md reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/dcid-fintech.jpg" alt="Fintech and mobile banking experience" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">DCID · Thailand</span>
+            <h3>Fintech KYC</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-md reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/dcid-abstract.jpg" alt="Abstract trust and identity verification visual" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Trust layer</span>
+            <h3>Identity &amp; verify</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-lg reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/juicy-restaurant.jpg" alt="Restaurant and food platform dining experience" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Juicy House</span>
+            <h3>Food &amp; restaurant platform</h3>
+            <p>Orders · APIs · customer experience</p>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-sm reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/hospital-ops.jpg" alt="Modern hospital operations environment" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Clinical ops</span>
+            <h3>Hospital systems</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-sm reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/code-craft.jpg" alt="Software engineering and code craftsmanship" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Full stack</span>
+            <h3>Engineering craft</h3>
+          </div>
+        </article>
+
+        <article class="collage-tile tile-md reveal spotlight-card" data-reveal="scale" data-cursor="view">
+          <img src="assets/collage/banking-kyc.jpg" alt="Digital payments and banking product context" loading="lazy">
+          <div class="collage-overlay"></div>
+          <div class="collage-meta">
+            <span class="collage-tag">Payments</span>
+            <h3>Banking flows</h3>
+          </div>
+        </article>
+      </div>
+      <p class="collage-credit reveal" data-reveal="fade">
+        Visuals: royalty-free Unsplash photography + custom product mood imagery representing domains — not official company product screenshots.
+      </p>
+    </section>
+
     <section class="section-wrap section" id="about">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="up">
         <span class="section-index">01 / ABOUT</span>
-        <h2>Engineering with<br><span class="gradient-text">purpose.</span></h2>
+        <h2>Built for teams that<br><span class="gradient-text">move fast.</span></h2>
       </div>
       <div class="about-grid">
-        <div class="about-copy reveal">
-          <p class="large-copy">I turn complex requirements into <strong>clean, useful software.</strong></p>
+        <div class="about-copy reveal" data-reveal="up">
+          <p class="large-copy">I turn ambitious product ideas into <strong>systems that scale.</strong></p>
           <p>
-            I'm a Full Stack Developer and Associate Tech Lead with 4+ years of experience building
-            enterprise and healthcare applications. I work across the stack — shaping APIs and data models,
-            creating responsive interfaces, and integrating cloud and AI services that teams can trust.
+            Full Stack Developer and Associate Tech Lead with 4+ years building enterprise and
+            healthcare platforms. I own the stack end-to-end — architecture, APIs, data models,
+            polished interfaces, cloud, and AI integrations that hold under real load.
           </p>
           <p>
-            My sweet spot is ownership: from architecture decisions and multi-tenant design to shipping
-            polished UI, hardening authentication, and making sure the system still feels fast under real load.
+            If you're building something that needs to feel inevitable — clear UX, resilient backends,
+            multi-tenant foundations, and AI that actually ships — that's the work I thrive on.
           </p>
           <div class="about-highlights">
-            <div class="highlight">
+            <div class="highlight spotlight-card">
               <span class="highlight-label">Currently</span>
-              <strong>Leading Sangam EMR / HIS at NileFlo AI</strong>
+              <strong>Associate Tech Lead · Sangam EMR / HIS</strong>
             </div>
-            <div class="highlight">
-              <span class="highlight-label">Strength</span>
-              <strong>Full-stack delivery with AI &amp; healthcare depth</strong>
+            <div class="highlight spotlight-card">
+              <span class="highlight-label">Superpower</span>
+              <strong>0→1 platforms with production discipline</strong>
             </div>
           </div>
         </div>
-        <div class="stats-grid reveal">
-          <div class="stat">
-            <strong><span class="counter" data-target="4">0</span><span>+</span></strong>
-            <small>Years in development</small>
-          </div>
-          <div class="stat">
-            <strong><span class="counter" data-target="6">0</span><span>+</span></strong>
-            <small>Products shipped</small>
-          </div>
-          <div class="stat">
-            <strong>Full</strong>
-            <small>Stack ownership</small>
-          </div>
-          <div class="stat">
-            <strong>AI</strong>
-            <small>Modern integrations</small>
+        <div class="about-visual reveal" data-reveal="scale">
+          <div class="capability-stack">
+            <div class="cap-row"><span>Platform architecture</span><em>Core</em></div>
+            <div class="cap-row"><span>Full-stack delivery</span><em>Core</em></div>
+            <div class="cap-row"><span>AI product integration</span><em>Edge</em></div>
+            <div class="cap-row"><span>Healthcare &amp; fintech depth</span><em>Domain</em></div>
+            <div class="cap-row"><span>Team technical leadership</span><em>Lead</em></div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-wrap section" id="experience">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="up">
         <span class="section-index">02 / EXPERIENCE</span>
-        <h2>Where I've<br><span class="gradient-text">made an impact.</span></h2>
+        <h2>Where velocity<br><span class="gradient-text">meets craft.</span></h2>
       </div>
       <div class="timeline">
-        <article class="timeline-item reveal">
+        <article class="timeline-item reveal spotlight-card" data-reveal="up">
           <div class="timeline-date">
             <span class="date-pill">OCT 2025 — PRESENT</span>
             <div class="timeline-dot"></div>
@@ -182,13 +355,13 @@
               <span class="tag">CURRENT</span>
             </div>
             <h4>NileFlo AI Solutions</h4>
-            <p class="product-line">Product: Sangam — Healthcare EMR / HIS Platform</p>
+            <p class="product-line">Sangam — Multi-tenant Healthcare EMR / HIS</p>
             <ul>
-              <li>Lead development of a multi-tenant healthcare platform across OPD/IPD and enterprise workflows.</li>
-              <li>Build FastAPI modules for patients, visits, prescriptions, beds, nursing, OT, pharmacy, and laboratory workflows.</li>
-              <li>Develop React frontends and tenant-aware APIs, authentication, and database workflows.</li>
-              <li>Integrate Google Gemini, Azure OpenAI, FCM, WhatsApp notifications, and FHIR R5-based modules.</li>
-              <li>Guide architecture decisions, review critical paths, and keep delivery aligned with clinical realities.</li>
+              <li>Lead engineering on a healthcare platform spanning OPD/IPD and enterprise clinical workflows.</li>
+              <li>Ship FastAPI modules for patients, visits, prescriptions, beds, nursing, OT, pharmacy, and lab.</li>
+              <li>Own React frontends, tenant-aware APIs, authentication, and database workflows.</li>
+              <li>Integrate Gemini, Azure OpenAI, FCM, WhatsApp, and FHIR R5 interoperability modules.</li>
+              <li>Drive architecture decisions and keep delivery aligned with clinical reality.</li>
             </ul>
             <div class="tag-row">
               <span>FastAPI</span><span>React</span><span>Azure OpenAI</span><span>FHIR R5</span><span>Multi-tenant</span>
@@ -196,7 +369,7 @@
           </div>
         </article>
 
-        <article class="timeline-item reveal">
+        <article class="timeline-item reveal spotlight-card" data-reveal="up">
           <div class="timeline-date">
             <span class="date-pill">FEB 2022 — OCT 2025</span>
             <div class="timeline-dot"></div>
@@ -205,13 +378,13 @@
             <h3>Software Development Engineer — 3</h3>
             <h4>Mobcoder Technologies</h4>
             <p>
-              Delivered full-stack applications using Django, Python, React, and Angular. Built REST APIs,
-              authentication layers, database models, reusable UI components, dashboards, and business workflows —
-              with a consistent focus on performance, clarity, and scalable architecture.
+              Delivered full-stack products with Django, Python, React, and Angular — REST APIs,
+              auth, data models, reusable UI, dashboards, and business workflows with a bias for
+              performance and scalable architecture.
             </p>
             <ul>
-              <li>Owned end-to-end feature delivery across backend services and frontend experiences.</li>
-              <li>Improved query paths, component reuse, and production reliability for client platforms.</li>
+              <li>Owned end-to-end feature delivery across services and interfaces.</li>
+              <li>Hardened query paths, component systems, and production reliability.</li>
             </ul>
             <div class="tag-row">
               <span>Python</span><span>Django</span><span>React</span><span>Angular</span><span>REST APIs</span>
@@ -219,7 +392,7 @@
           </div>
         </article>
 
-        <article class="timeline-item reveal">
+        <article class="timeline-item reveal spotlight-card" data-reveal="up">
           <div class="timeline-date">
             <span class="date-pill">MAR 2025 — OCT 2025</span>
             <div class="timeline-dot"></div>
@@ -228,8 +401,8 @@
             <h3>Full Stack Developer</h3>
             <h4>Juicy House</h4>
             <p>
-              Developed a food and restaurant platform using Django and React, including order-management
-              workflows, backend APIs, database operations, and responsive customer-facing interfaces.
+              Built a food and restaurant platform with Django and React — order management,
+              APIs, data operations, and responsive customer experiences.
             </p>
             <div class="tag-row">
               <span>Django</span><span>React</span><span>REST APIs</span><span>Order Systems</span>
@@ -240,106 +413,127 @@
     </section>
 
     <section class="section-wrap section" id="projects">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="up">
         <span class="section-index">03 / SELECTED WORK</span>
-        <h2>Projects &amp;<br><span class="gradient-text">platforms.</span></h2>
+        <h2>Products worth<br><span class="gradient-text">betting on.</span></h2>
       </div>
-      <p class="section-lead reveal">Products and domains I've shaped — from healthcare systems to fintech KYC and enterprise workflows.</p>
+      <p class="section-lead reveal" data-reveal="up">
+        Platforms across healthcare, fintech, enterprise, and automotive — designed for real users and real load.
+      </p>
 
       <div class="project-grid">
-        <article class="project-card project-featured reveal" data-tilt>
+        <article class="project-card project-featured reveal spotlight-card" data-tilt data-reveal="up" data-cursor="view">
           <div class="project-top"><span>01 / HEALTHCARE</span><span class="arrow">↗</span></div>
-          <div class="project-art art-health">
+          <div class="project-art art-health art-photo">
+            <img src="assets/collage/sangam-healthcare.jpg" alt="" loading="lazy">
+            <div class="art-grid"></div>
             <div class="health-cross">+</div>
-            <div class="health-lines"><i></i><i></i><i></i></div>
             <div class="pulse-ring"></div>
             <span>CARE / CONNECTED</span>
           </div>
-          <h3>Sangam</h3>
-          <p>
-            Multi-tenant EMR/HIS platform supporting clinical and hospital operations — OPD/IPD, pharmacy,
-            laboratory, nursing, and AI-assisted workflows with healthcare interoperability via FHIR R5.
-          </p>
-          <div class="tag-row">
-            <span>FastAPI</span><span>React</span><span>Gemini</span><span>Azure OpenAI</span><span>FHIR</span>
+          <div class="project-body">
+            <h3>Sangam</h3>
+            <p>
+              Multi-tenant EMR/HIS for clinical and hospital operations — OPD/IPD, pharmacy,
+              laboratory, nursing, AI-assisted workflows, and FHIR R5 interoperability.
+            </p>
+            <div class="tag-row">
+              <span>FastAPI</span><span>React</span><span>Gemini</span><span>Azure OpenAI</span><span>FHIR</span>
+            </div>
           </div>
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <article class="project-card reveal spotlight-card" data-tilt data-reveal="up" data-cursor="view">
           <div class="project-top"><span>02 / BUSINESS</span><span class="arrow">↗</span></div>
-          <div class="project-art art-xora">
+          <div class="project-art art-xora art-photo">
+            <img src="assets/collage/xora-dashboard.jpg" alt="" loading="lazy">
+            <div class="art-grid"></div>
             <div class="xora-shape">X</div>
             <span>WORK / FLOW</span>
           </div>
-          <h3>Xora</h3>
-          <p>
-            Business operations platform covering projects, tasks, pipeline tracking, and dealroom workflows
-            designed for teams that need clarity without ceremony.
-          </p>
-          <div class="tag-row"><span>Full Stack</span><span>Workflow Systems</span><span>Dashboards</span></div>
+          <div class="project-body">
+            <h3>Xora</h3>
+            <p>
+              Operations platform for projects, tasks, pipeline, and dealroom workflows —
+              clarity for teams that need speed without ceremony.
+            </p>
+            <div class="tag-row"><span>Full Stack</span><span>Workflows</span><span>Dashboards</span></div>
+          </div>
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <article class="project-card reveal spotlight-card" data-tilt data-reveal="up" data-cursor="view">
           <div class="project-top"><span>03 / ENTERPRISE</span><span class="arrow">↗</span></div>
-          <div class="project-art art-dominion">
+          <div class="project-art art-dominion art-photo">
+            <img src="assets/collage/enterprise-team.jpg" alt="" loading="lazy">
+            <div class="art-grid"></div>
             <div class="dom-shape">D.</div>
             <span>CORE / SYSTEMS</span>
           </div>
-          <h3>Dominion</h3>
-          <p>
-            Enterprise backend systems and dynamic business workflows — structured APIs, configurable modules,
-            and durable data models for complex operational needs.
-          </p>
-          <div class="tag-row"><span>Backend</span><span>APIs</span><span>Architecture</span></div>
+          <div class="project-body">
+            <h3>Dominion</h3>
+            <p>
+              Enterprise backends and dynamic business workflows — structured APIs,
+              configurable modules, durable data models.
+            </p>
+            <div class="tag-row"><span>Backend</span><span>APIs</span><span>Architecture</span></div>
+          </div>
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <article class="project-card reveal spotlight-card" data-tilt data-reveal="up" data-cursor="view">
           <div class="project-top"><span>04 / AUTOMOTIVE</span><span class="arrow">↗</span></div>
-          <div class="project-art art-car">
+          <div class="project-art art-car art-photo">
+            <img src="assets/collage/carbuddy-auto.jpg" alt="" loading="lazy">
+            <div class="art-grid"></div>
             <div class="car-shape">⌁</div>
             <span>DRIVE / TRACK</span>
           </div>
-          <h3>Carbuddy</h3>
-          <p>
-            Automotive platform for vehicle and financial tracking, bringing ownership data and operational
-            insights into one usable product surface.
-          </p>
-          <div class="tag-row"><span>Platform Development</span><span>Data</span><span>Tracking</span></div>
+          <div class="project-body">
+            <h3>Carbuddy</h3>
+            <p>
+              Automotive platform unifying vehicle and financial tracking into one
+              operational product surface.
+            </p>
+            <div class="tag-row"><span>Platform</span><span>Data</span><span>Tracking</span></div>
+          </div>
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <article class="project-card reveal spotlight-card" data-tilt data-reveal="up" data-cursor="view">
           <div class="project-top"><span>05 / FINTECH</span><span class="arrow">↗</span></div>
-          <div class="project-art art-dcid">
+          <div class="project-art art-dcid art-photo">
+            <img src="assets/collage/dcid-fintech.jpg" alt="" loading="lazy">
+            <div class="art-grid"></div>
             <div class="dcid-shape">DCID</div>
             <span>TRUST / VERIFY</span>
           </div>
-          <h3>DCID — Thailand</h3>
-          <p>
-            Banking web application with KYC workflows across Admin, Verifier, and Consumer interfaces —
-            focused on trust, verification flows, and clear role separation.
-          </p>
-          <div class="tag-row"><span>Web App</span><span>KYC</span><span>Fintech</span></div>
+          <div class="project-body">
+            <h3>DCID — Thailand</h3>
+            <p>
+              Banking web app with KYC across Admin, Verifier, and Consumer roles —
+              trust, verification, and clear separation of concerns.
+            </p>
+            <div class="tag-row"><span>Web App</span><span>KYC</span><span>Fintech</span></div>
+          </div>
         </article>
 
-        <article class="project-card project-note reveal">
+        <article class="project-card project-note reveal spotlight-card" data-reveal="up">
           <span class="note-star">✳</span>
-          <h3>More than code.</h3>
+          <h3>Ready for the next big bet.</h3>
           <p>
-            From architecture and API design to responsive interfaces, integrations, and production delivery —
-            I enjoy owning the complete journey and shipping systems people can rely on.
+            Architecture, APIs, interfaces, AI integrations, and production delivery —
+            I own the journey from idea to systems people trust.
           </p>
-          <a href="#contact">Have a project in mind? <span>↗</span></a>
+          <a href="#contact" data-cursor="cta">Let's build something category-defining <span>↗</span></a>
         </article>
       </div>
     </section>
 
     <section class="section-wrap section" id="skills">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="up">
         <span class="section-index">04 / TOOLKIT</span>
-        <h2>My technical<br><span class="gradient-text">stack.</span></h2>
+        <h2>Stack that<br><span class="gradient-text">ships.</span></h2>
       </div>
       <div class="skills-layout">
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">01</span>
           <div>
             <div class="skill-head">
@@ -349,7 +543,7 @@
             <p>Python 3 · Django · FastAPI · REST APIs · JWT · OAuth · Celery · Signals</p>
           </div>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">02</span>
           <div>
             <div class="skill-head">
@@ -359,7 +553,7 @@
             <p>React · Angular · Vite · Tailwind CSS · Responsive UI · Component Architecture</p>
           </div>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">03</span>
           <div>
             <div class="skill-head">
@@ -369,7 +563,7 @@
             <p>PostgreSQL · MySQL · MongoDB · ORM · Query Optimization</p>
           </div>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">04</span>
           <div>
             <div class="skill-head">
@@ -379,7 +573,7 @@
             <p>Azure Services · AWS · Docker · CI-friendly delivery</p>
           </div>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">05</span>
           <div>
             <div class="skill-head">
@@ -389,69 +583,73 @@
             <p>Google Gemini · Azure OpenAI · WhatsApp · Firebase Cloud Messaging</p>
           </div>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-group reveal spotlight-card" data-reveal="up">
           <span class="skill-number">06</span>
           <div>
             <div class="skill-head">
               <h3>Engineering</h3>
               <span class="skill-meter"><i style="--w:90%"></i></span>
             </div>
-            <p>System Design · Multi-tenant Architecture · Swagger / OpenAPI · Performance Optimization</p>
+            <p>System Design · Multi-tenant Architecture · Swagger / OpenAPI · Performance</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-wrap section" id="process">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="up">
         <span class="section-index">05 / PROCESS</span>
-        <h2>How I<br><span class="gradient-text">ship.</span></h2>
+        <h2>How unicorn-ready<br><span class="gradient-text">software ships.</span></h2>
       </div>
       <div class="process-grid">
-        <article class="process-card reveal">
+        <article class="process-card reveal spotlight-card" data-reveal="up">
           <span class="process-num">01</span>
-          <h3>Understand the problem</h3>
-          <p>Map users, constraints, and edge cases before writing a single line. Clarity first — then velocity.</p>
+          <h3>Frame the bet</h3>
+          <p>Map users, constraints, and risk before writing code. Clarity first — then velocity.</p>
         </article>
-        <article class="process-card reveal">
+        <article class="process-card reveal spotlight-card" data-reveal="up">
           <span class="process-num">02</span>
-          <h3>Design the system</h3>
-          <p>Shape APIs, data models, auth boundaries, and multi-tenant rules so the product can grow without chaos.</p>
+          <h3>Architect for scale</h3>
+          <p>APIs, data models, auth boundaries, and multi-tenant rules that won't collapse at growth.</p>
         </article>
-        <article class="process-card reveal">
+        <article class="process-card reveal spotlight-card" data-reveal="up">
           <span class="process-num">03</span>
-          <h3>Build across the stack</h3>
-          <p>Ship backend modules and frontend experiences together — consistent contracts, real UX, production mindset.</p>
+          <h3>Ship across the stack</h3>
+          <p>Backend modules and frontend experiences together — contracts, UX, production mindset.</p>
         </article>
-        <article class="process-card reveal">
+        <article class="process-card reveal spotlight-card" data-reveal="up">
           <span class="process-num">04</span>
           <h3>Integrate &amp; harden</h3>
-          <p>Wire AI, notifications, and third-party services carefully. Optimize queries. Make failure modes obvious.</p>
+          <p>AI, notifications, third-party services. Optimize. Make failure modes obvious and recoverable.</p>
         </article>
       </div>
     </section>
 
     <section class="section-wrap education-section section">
-      <div class="education-card reveal">
+      <div class="education-card reveal spotlight-card" data-reveal="up">
         <div>
           <span class="section-index">06 / EDUCATION</span>
-          <h2>Always learning.<br><span class="gradient-text">Always building.</span></h2>
+          <h2>Always learning.<br><span class="gradient-text">Always shipping.</span></h2>
         </div>
         <div class="education-detail">
-          <h3>Bachelor of Science in Computer Science and Engineering</h3>
+          <h3>B.Sc. Computer Science and Engineering</h3>
           <p>Shri Ramswaroop Memorial Group of Professional College, Lucknow</p>
           <span>2018 — 2022 &nbsp; / &nbsp; 86%</span>
-          <div class="award-line">✦ &nbsp; Best Developer Award · Employee of the Month · Engineering Excellence</div>
+          <div class="award-line">✦ Best Developer · Employee of the Month · Engineering Excellence</div>
         </div>
       </div>
     </section>
 
     <section class="contact-section" id="contact">
-      <div class="section-wrap contact-inner reveal">
+      <div class="contact-aurora" aria-hidden="true"></div>
+      <div class="section-wrap contact-inner reveal" data-reveal="up">
         <span class="section-index">07 / CONTACT</span>
-        <h2>Let's build<br>something <span class="gradient-text">great.</span></h2>
-        <p>Have an idea, an opportunity, or a tricky engineering challenge? I'd love to hear about it.</p>
-        <a class="email-link magnetic" href="mailto:mananguptasrmgpc@gmail.com">
+        <h2>Let's build the<br><span class="gradient-text">next big thing.</span></h2>
+        <p>
+          Hiring for a founding engineering role, scaling a platform, or shaping an AI-native product?
+          Let's talk.
+        </p>
+        <a class="email-link magnetic" href="mailto:mananguptasrmgpc@gmail.com" data-cursor="cta">
           mananguptasrmgpc@gmail.com <span>↗</span>
         </a>
         <div class="contact-details">
@@ -468,7 +666,7 @@
       <span class="brand-mark">M</span>
       <span>manan<span class="muted">.dev</span></span>
     </a>
-    <span>Designed &amp; built with care by Manan Gupta · 2026</span>
+    <span>Engineered for impact · Manan Gupta · 2026</span>
     <a href="#home">BACK TO TOP ↑</a>
   </footer>
 
