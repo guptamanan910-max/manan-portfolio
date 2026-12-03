@@ -1,6 +1,8 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
   const header = document.querySelector('.site-header');
@@ -11,42 +13,57 @@
   const loaderBar = document.querySelector('.loader-bar i');
   const loaderCount = document.querySelector('.loader-count');
 
-  // Loader
   const boot = () => {
     let progress = 0;
     const timer = setInterval(() => {
-      progress = Math.min(progress + (reduceMotion ? 20 : 4 + Math.random() * 8), 100);
+      progress = Math.min(progress + (reduceMotion || isMobile() ? 14 : 4 + Math.random() * 8), 100);
       if (loaderBar) loaderBar.style.width = `${progress}%`;
       if (loaderCount) loaderCount.textContent = `${Math.round(progress)}%`;
       if (progress >= 100) {
         clearInterval(timer);
         document.body.classList.remove('is-loading');
         requestAnimationFrame(() => document.body.classList.add('is-ready'));
-        if (loader) loader.setAttribute('aria-hidden', 'true');
+        loader?.setAttribute('aria-hidden', 'true');
       }
-    }, reduceMotion ? 40 : 70);
+    }, reduceMotion ? 30 : 60);
   };
   boot();
 
-  // Nav
+  const closeNav = () => {
+    nav?.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-open');
+  };
+
   menuButton?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-open', open);
   });
 
   nav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuButton?.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeNav);
   });
 
-  // Scroll chrome
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeNav();
+  });
+
+  let lastScroll = 0;
   const onScroll = () => {
+    const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? window.scrollY / max : 0;
+    const ratio = max > 0 ? y / max : 0;
     if (progressBar) progressBar.style.width = `${ratio * 100}%`;
-    header?.classList.toggle('scrolled', window.scrollY > 16);
+    header?.classList.toggle('scrolled', y > 12);
+
+    if (!document.body.classList.contains('nav-open')) {
+      const goingDown = y > lastScroll && y > 90;
+      header?.classList.toggle('is-hidden', goingDown);
+    } else {
+      header?.classList.remove('is-hidden');
+    }
+    lastScroll = y;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -55,7 +72,7 @@
   const navLinks = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
 
   const setActiveNav = () => {
-    const offset = window.scrollY + 120;
+    const offset = window.scrollY + 110;
     let current = sections[0]?.id;
     sections.forEach((section) => {
       if (section.offsetTop <= offset) current = section.id;
@@ -67,7 +84,6 @@
   window.addEventListener('scroll', setActiveNav, { passive: true });
   setActiveNav();
 
-  // Reveal + counters + meters
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -75,10 +91,16 @@
       entry.target.querySelectorAll('.counter').forEach(animateCounter);
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, {
+    threshold: isMobile() ? 0.08 : 0.12,
+    rootMargin: isMobile() ? '0px 0px -2% 0px' : '0px 0px -6% 0px'
+  });
 
   document.querySelectorAll('.reveal').forEach((el, index) => {
-    el.style.transitionDelay = `${Math.min(index % 8, 5) * 0.05}s`;
+    const delay = isMobile()
+      ? `${Math.min(index % 4, 3) * 0.04}s`
+      : `${Math.min(index % 8, 5) * 0.05}s`;
+    el.style.transitionDelay = delay;
     observer.observe(el);
   });
 
@@ -86,7 +108,7 @@
     if (el.dataset.done) return;
     el.dataset.done = 'true';
     const target = Number(el.dataset.target || '0');
-    const duration = 1200;
+    const duration = isMobile() ? 900 : 1200;
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -97,7 +119,6 @@
     requestAnimationFrame(tick);
   }
 
-  // Typed roles
   const typed = document.querySelector('.typed');
   if (typed && !reduceMotion) {
     const words = JSON.parse(typed.dataset.words || '[]');
@@ -110,22 +131,22 @@
       typed.textContent = word.slice(0, charIndex);
       if (!deleting && charIndex < word.length) {
         charIndex += 1;
-        setTimeout(typeLoop, 68);
+        setTimeout(typeLoop, isMobile() ? 56 : 68);
         return;
       }
       if (!deleting && charIndex === word.length) {
         deleting = true;
-        setTimeout(typeLoop, 1400);
+        setTimeout(typeLoop, 1300);
         return;
       }
       if (deleting && charIndex > 0) {
         charIndex -= 1;
-        setTimeout(typeLoop, 34);
+        setTimeout(typeLoop, 30);
         return;
       }
       deleting = false;
       wordIndex = (wordIndex + 1) % words.length;
-      setTimeout(typeLoop, 260);
+      setTimeout(typeLoop, 220);
     };
     typeLoop();
   } else if (typed) {
@@ -133,8 +154,7 @@
     typed.textContent = words[0] || 'Associate Tech Lead';
   }
 
-  // Custom cursor + glow
-  if (finePointer && !reduceMotion && cursor) {
+  if (finePointer && !reduceMotion && cursor && !isMobile()) {
     document.body.classList.add('has-custom-cursor');
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
@@ -163,18 +183,13 @@
     renderCursor();
 
     document.querySelectorAll('[data-cursor]').forEach((el) => {
-      el.addEventListener('pointerenter', () => {
-        cursor.classList.add(`is-${el.dataset.cursor}`);
-      });
-      el.addEventListener('pointerleave', () => {
-        cursor.classList.remove(`is-${el.dataset.cursor}`);
-      });
+      el.addEventListener('pointerenter', () => cursor.classList.add(`is-${el.dataset.cursor}`));
+      el.addEventListener('pointerleave', () => cursor.classList.remove(`is-${el.dataset.cursor}`));
     });
   }
 
-  // Magnetic buttons
   document.querySelectorAll('.magnetic').forEach((el) => {
-    if (reduceMotion || !finePointer) return;
+    if (reduceMotion || !finePointer || isMobile()) return;
     el.addEventListener('pointermove', (event) => {
       const rect = el.getBoundingClientRect();
       const offsetX = event.clientX - rect.left - rect.width / 2;
@@ -186,9 +201,8 @@
     });
   });
 
-  // Tilt + spotlight
   document.querySelectorAll('[data-tilt], .spotlight-card').forEach((card) => {
-    if (reduceMotion || !finePointer) return;
+    if (reduceMotion || !finePointer || isMobile()) return;
 
     card.addEventListener('pointermove', (event) => {
       const rect = card.getBoundingClientRect();
@@ -211,8 +225,7 @@
     });
   });
 
-  // Parallax chips / card
-  if (!reduceMotion && finePointer) {
+  if (!reduceMotion && finePointer && !isMobile()) {
     const parallaxNodes = [...document.querySelectorAll('[data-parallax]')];
     window.addEventListener('pointermove', (event) => {
       const mx = (event.clientX / window.innerWidth - 0.5) * 2;
@@ -224,19 +237,30 @@
     }, { passive: true });
   }
 
-  // Collage hover stagger polish
-  document.querySelectorAll('.collage-tile').forEach((tile) => {
-    tile.addEventListener('pointerenter', () => tile.classList.add('is-hot'));
-    tile.addEventListener('pointerleave', () => tile.classList.remove('is-hot'));
+  document.querySelectorAll('.collage-tile, .project-card, .process-card, .button').forEach((el) => {
+    el.addEventListener('pointerdown', () => el.classList.add('is-hot'));
+    el.addEventListener('pointerup', () => el.classList.remove('is-hot'));
+    el.addEventListener('pointerleave', () => el.classList.remove('is-hot'));
+    el.addEventListener('pointercancel', () => el.classList.remove('is-hot'));
   });
 
-  // Particle field
+  // Lightweight mobile scroll accent for collage tiles
+  if (!reduceMotion) {
+    const collageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('in-view', entry.isIntersecting);
+      });
+    }, { threshold: 0.45 });
+    document.querySelectorAll('.collage-tile').forEach((tile) => collageObserver.observe(tile));
+  }
+
   const canvas = document.getElementById('particle-field');
-  if (canvas && !reduceMotion) {
+  if (canvas && !reduceMotion && !isMobile()) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
     let particles = [];
+    let running = true;
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
@@ -247,8 +271,8 @@
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const count = Math.floor((width * height) / 22000);
-      particles = Array.from({ length: Math.max(28, Math.min(count, 70)) }, () => ({
+      const count = Math.floor((width * height) / 24000);
+      particles = Array.from({ length: Math.max(24, Math.min(count, 64)) }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         r: Math.random() * 1.8 + 0.4,
@@ -259,6 +283,7 @@
     };
 
     const draw = () => {
+      if (!running) return;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -277,17 +302,22 @@
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
+          if (dist < 110) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(125, 211, 252, ${0.12 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(125, 211, 252, ${0.12 * (1 - dist / 110)})`;
             ctx.stroke();
           }
         }
       }
       requestAnimationFrame(draw);
     };
+
+    document.addEventListener('visibilitychange', () => {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(draw);
+    });
 
     resize();
     draw();
